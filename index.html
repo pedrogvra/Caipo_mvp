@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Caipo - Aprenda a Aprender</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- TELA LOGIN -->
+  <section id="tela-login" class="screen">
+    <div class="auth-card">
+      <h1><span class="penguin-logo">🐧</span> Caipo</h1>
+      <p class="subtitle">Aprenda a aprender. Faça login para continuar.</p>
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="seu@email.com" />
+          <div class="field-error" id="err-login-email"></div>
+        </div>
+        <div class="form-group">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" placeholder="••••••" />
+          <div class="field-error" id="err-login-senha"></div>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+      </form>
+      <div class="links">
+        <a data-goto="tela-recuperar">Esqueceu a senha?</a>
+        <span class="sep">·</span>
+        <a data-goto="tela-cadastro">Criar nova conta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA CADASTRO -->
+  <section id="tela-cadastro" class="screen hidden">
+    <div class="auth-card">
+      <h1><span class="penguin-logo">🐧</span> Criar conta</h1>
+      <p class="subtitle">Vamos começar sua jornada de estudos.</p>
+      <form id="form-cadastro" novalidate>
+        <div class="form-group">
+          <label for="cad-nome">Nome</label>
+          <input type="text" id="cad-nome" placeholder="Seu nome" />
+          <div class="field-error" id="err-cad-nome"></div>
+        </div>
+        <div class="form-group">
+          <label for="cad-email">E-mail</label>
+          <input type="email" id="cad-email" placeholder="seu@email.com" />
+          <div class="field-error" id="err-cad-email"></div>
+        </div>
+        <div class="form-group">
+          <label for="cad-senha">Senha (mín. 4 caracteres)</label>
+          <input type="password" id="cad-senha" placeholder="••••••" />
+          <div class="field-error" id="err-cad-senha"></div>
+        </div>
+        <div class="form-group">
+          <label for="cad-senha2">Confirmar senha</label>
+          <input type="password" id="cad-senha2" placeholder="••••••" />
+          <div class="field-error" id="err-cad-senha2"></div>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Cadastrar</button>
+      </form>
+      <div class="links">
+        <a data-goto="tela-login">Voltar para login</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA RECUPERAR -->
+  <section id="tela-recuperar" class="screen hidden">
+    <div class="auth-card">
+      <h1><span class="penguin-logo">🐧</span> Recuperar senha</h1>
+      <p class="subtitle">Enviaremos um link de redefinição para o seu e-mail.</p>
+      <form id="form-recuperar" novalidate>
+        <div class="form-group">
+          <label for="rec-email">E-mail</label>
+          <input type="email" id="rec-email" placeholder="seu@email.com" />
+          <div class="field-error" id="err-rec-email"></div>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Enviar link</button>
+      </form>
+      <div class="links">
+        <a data-goto="tela-login">Voltar ao login</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 1: QUESTIONÁRIO -->
+  <section id="tela-questionario">
+    <header class="app-header">
+      <h2><span class="penguin-logo">🐧</span> Olá, <span class="user-nome">aluno</span>!</h2>
+      <div class="header-actions">
+        <button class="icon-btn" data-open-menu title="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </header>
+
+    <div class="stepper" id="stepper-1"></div>
+
+    <main class="page-container">
+      <div class="chat-card">
+        <div class="chat-header">
+          <div class="title"><i class="fas fa-comment-dots" style="color:var(--accent)"></i> Conversa com Caipo</div>
+          <div class="progress-text" id="progress-text">Pergunta 1 de 19</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="chat-messages" id="chat-messages"></div>
+
+        <div class="question-area" id="question-area">
+          <div class="question-text" id="question-text"></div>
+          <div class="options" id="options-area"></div>
+          <div class="nav-buttons">
+            <button class="btn btn-ghost" id="btn-anterior"><i class="fas fa-arrow-left"></i> Anterior</button>
+            <button class="btn btn-primary" id="btn-proximo">Próximo <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- TELA 2: CRONOGRAMA -->
+  <section id="tela-cronograma">
+    <header class="app-header">
+      <h2><span class="penguin-logo">🐧</span> Montando sua rotina, <span class="user-nome">aluno</span></h2>
+      <div class="header-actions">
+        <button class="icon-btn" data-open-menu title="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </header>
+
+    <div class="stepper" id="stepper-2"></div>
+
+    <main class="page-container">
+      <!-- Mensagem do Caipo -->
+      <div class="card" style="background:linear-gradient(135deg, rgba(59,130,246,.12), rgba(16,185,129,.08));border-color:var(--accent)">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="penguin-logo" style="width:48px;height:48px;font-size:1.6rem">🐧</div>
+          <div>
+            <strong>Agora vamos organizar seus estudos!</strong>
+            <p style="font-size:.88rem;color:var(--text-secondary);margin-top:2px">
+              Adicione as matérias com os pesos (1-10), seus compromissos do dia e veja o cronograma sugerido.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matérias -->
+      <div class="card">
+        <h3><i class="fas fa-book"></i> Matérias e pesos</h3>
+        <p class="hint">Quanto maior o peso (1 a 10), mais tempo será dedicado à matéria.</p>
+        <div class="inline-form">
+          <input type="text" id="mat-nome" placeholder="Ex: Matemática" />
+          <input type="number" id="mat-peso" placeholder="Peso" min="1" max="10" />
+          <button class="btn btn-primary" id="btn-add-materia"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="item-list" id="lista-materias"></div>
+      </div>
+
+      <!-- O que você tem hoje? (compromissos do dia) -->
+      <div class="card">
+        <h3><i class="fas fa-calendar-day"></i> O que você tem hoje?</h3>
+        <p class="hint">Adicione aulas, refeições, treinos, trabalho — qualquer coisa que ocupe um horário fixo.</p>
+        <div class="inline-form">
+          <input type="text" id="comp-nome" placeholder="Ex: Aula de inglês, Almoço, Treino..." style="flex:1 1 100%" />
+        </div>
+        <div class="inline-form">
+          <select id="comp-tipo" style="flex:1;min-width:0;background:var(--bg-input);border:1px solid var(--border-color);border-radius:8px;padding:10px 12px;color:var(--text-primary);font-size:.9rem">
+            <option value="aula">📚 Aula / Escola</option>
+            <option value="trabalho">💼 Trabalho</option>
+            <option value="refeicao">🍽️ Refeição</option>
+            <option value="esporte">🏃 Esporte / Treino</option>
+            <option value="transporte">🚌 Transporte / Deslocamento</option>
+            <option value="lazer">🎮 Lazer / Pessoal</option>
+            <option value="outro">📌 Outro</option>
+          </select>
+          <input type="time" id="comp-inicio" />
+          <input type="time" id="comp-fim" />
+          <button class="btn btn-primary" id="btn-add-comp"><i class="fas fa-plus"></i> Adicionar</button>
+        </div>
+        <div class="item-list" id="lista-compromissos"></div>
+      </div>
+
+      <!-- Cronograma sugerido (proporcional, simples) -->
+      <div class="card">
+        <h3><i class="fas fa-chart-pie"></i> Distribuição de tempo por matéria</h3>
+        <p class="hint">Distribui o tempo total diário proporcionalmente ao peso de cada matéria.</p>
+        <div class="form-group" style="margin-bottom:14px">
+          <label for="tempo-diario">Tempo disponível por dia (minutos)</label>
+          <input type="number" id="tempo-diario" min="30" max="480" step="10" value="120" />
+        </div>
+        <div class="item-list" id="cronograma-sugerido"></div>
+      </div>
+
+      <!-- CRONOGRAMA FÍSICO (gerado com horários reais) -->
+      <div class="card">
+        <h3><i class="fas fa-calendar-day"></i> Cronograma físico do dia</h3>
+        <p class="hint">Diga quando seu dia começa e termina, e quando você quer estudar. O Caipo monta tudo!</p>
+
+        <!-- BLOCO 1: Início e fim do dia -->
+        <div style="background:linear-gradient(135deg, rgba(245,158,11,.12), rgba(245,158,11,.03));border:1px solid var(--warning);border-radius:10px;padding:14px;margin-bottom:12px">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--warning)">
+            <i class="fas fa-sun"></i> Quando seu dia começa e termina?
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="form-group" style="margin-bottom:0">
+              <label for="dia-acordar">☀️ Acordo às</label>
+              <input type="time" id="dia-acordar" value="07:00" />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label for="dia-dormir">🌙 Durmo às</label>
+              <input type="time" id="dia-dormir" value="23:00" />
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCO 2: Horário de estudo -->
+        <div style="background:linear-gradient(135deg, rgba(59,130,246,.12), rgba(59,130,246,.04));border:1px solid var(--accent);border-radius:10px;padding:14px;margin-bottom:14px">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--accent)">
+            <i class="fas fa-clock"></i> Que horas você quer estudar?
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="form-group" style="margin-bottom:0">
+              <label for="dia-inicio">⏰ Começar a estudar às</label>
+              <input type="time" id="dia-inicio" value="14:00" />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label for="dia-fim">🏁 Terminar de estudar às</label>
+              <input type="time" id="dia-fim" value="18:00" />
+            </div>
+          </div>
+          <div id="resumo-janela" style="margin-top:10px;font-size:.82rem;color:var(--text-secondary);text-align:center"></div>
+        </div>
+
+        <!-- BLOCO 3: Configurações dos blocos -->
+        <div style="font-size:.78rem;color:var(--text-secondary);text-transform:uppercase;margin-bottom:8px;letter-spacing:.5px">
+          <i class="fas fa-sliders"></i> Configurações dos blocos de estudo
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="bloco-estudo">📚 Bloco de estudo (min)</label>
+            <input type="number" id="bloco-estudo" min="10" max="120" step="5" value="45" />
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="bloco-pausa">☕ Pausa entre blocos (min)</label>
+            <input type="number" id="bloco-pausa" min="5" max="30" step="5" value="10" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btn-gerar-cronograma">
+          <i class="fas fa-wand-magic-sparkles"></i> Gerar cronograma completo do dia
+        </button>
+
+        <div id="agenda-resultado" style="margin-top:16px"></div>
+      </div>
+
+      <!-- Ações -->
+      <div class="actions-row">
+        <button class="btn btn-ghost" id="btn-voltar-quest"><i class="fas fa-arrow-left"></i> Refazer questionário</button>
+        <button class="btn btn-primary" id="btn-ir-pomodoro" style="flex:2">
+          <i class="fas fa-stopwatch"></i> Começar a estudar com Pomodoro
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- TELA 3: POMODORO -->
+  <section id="tela-pomodoro">
+    <header class="app-header">
+      <h2><span class="penguin-logo">🐧</span> Foco, <span class="user-nome">aluno</span>!</h2>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-voltar-crono-icon" title="Voltar ao cronograma"><i class="fas fa-arrow-left"></i></button>
+        <button class="icon-btn" data-open-menu title="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </header>
+
+    <div class="stepper" id="stepper-3"></div>
+
+    <main class="page-container">
+      <div class="pomodoro-card">
+        <!-- Seleção de matéria -->
+        <div class="subject-selector">
+          <label for="pomo-materia">Estudando:</label>
+          <select id="pomo-materia">
+            <option value="">Selecione uma matéria...</option>
+          </select>
+        </div>
+
+        <!-- Modos -->
+        <div class="pomodoro-mode">
+          <button class="mode-btn active" data-mode="focus"><i class="fas fa-brain"></i> Foco</button>
+          <button class="mode-btn" data-mode="break"><i class="fas fa-mug-hot"></i> Pausa curta</button>
+          <button class="mode-btn" data-mode="longBreak"><i class="fas fa-couch"></i> Pausa longa</button>
+        </div>
+
+        <!-- Timer circular -->
+        <div class="timer-ring">
+          <svg viewBox="0 0 280 280" width="280" height="280">
+            <circle class="ring-bg" cx="140" cy="140" r="130"></circle>
+            <circle class="ring-progress" cx="140" cy="140" r="130"
+                    stroke-dasharray="816.81" stroke-dashoffset="0" id="ring-progress"></circle>
+          </svg>
+          <div class="timer-inner">
+            <div class="timer-mode-label" id="timer-mode-label">Foco</div>
+            <div class="timer-display-inner" id="timer-display">25:00</div>
+          </div>
+        </div>
+
+        <!-- Controles -->
+        <div class="pomodoro-controls">
+          <button class="btn btn-primary" id="btn-start"><i class="fas fa-play"></i> Iniciar</button>
+          <button class="btn btn-ghost" id="btn-pause" disabled><i class="fas fa-pause"></i> Pausar</button>
+          <button class="btn btn-ghost" id="btn-reset-timer"><i class="fas fa-rotate-left"></i> Resetar</button>
+        </div>
+
+        <!-- Info -->
+        <div class="pomodoro-info">
+          <div class="row">
+            <span class="label"><i class="fas fa-check-circle"></i> Pomodoros completos hoje</span>
+            <span class="value" id="pomos-completos">0</span>
+          </div>
+          <div class="row">
+            <span class="label"><i class="fas fa-fire"></i> Ciclo atual</span>
+            <span class="value" id="ciclo-atual">1 / 4</span>
+          </div>
+          <div class="row">
+            <span class="label"><i class="fas fa-hourglass-half"></i> Tempo total focado</span>
+            <span class="value" id="tempo-total">0 min</span>
+          </div>
+        </div>
+
+        <!-- Configurações -->
+        <div class="pomodoro-settings">
+          <div class="setting">
+            <label>Foco (min)</label>
+            <input type="number" id="cfg-focus" min="1" max="90" value="25" />
+          </div>
+          <div class="setting">
+            <label>Pausa (min)</label>
+            <input type="number" id="cfg-break" min="1" max="30" value="5" />
+          </div>
+          <div class="setting">
+            <label>Pausa longa (min)</label>
+            <input type="number" id="cfg-long" min="1" max="60" value="15" />
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- OVERLAY E PAINEL LATERAL (compartilhado) -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="side-panel" id="side-panel">
+    <div class="panel-header">
+      <h3><i class="fas fa-compass" style="color:var(--accent)"></i> Navegação</h3>
+      <button class="icon-btn" id="btn-fechar-menu" style="font-size:1.2rem"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="panel-body">
+      <div class="nav-item" data-nav="tela-questionario">
+        <i class="fas fa-comments"></i> Questionário Caipo
+      </div>
+      <div class="nav-item" data-nav="tela-cronograma">
+        <i class="fas fa-calendar-check"></i> Cronograma
+      </div>
+      <div class="nav-item" data-nav="tela-pomodoro">
+        <i class="fas fa-stopwatch"></i> Pomodoro
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div style="padding:8px 14px;font-size:.78rem;color:var(--text-secondary);text-transform:uppercase">
+        Suas estatísticas
+      </div>
+      <div style="padding:8px 14px;font-size:.85rem;line-height:1.7">
+        <div>📚 Matérias: <strong id="stat-materias">0</strong></div>
+        <div>📅 Compromissos: <strong id="stat-compromissos">0</strong></div>
+        <div>🍅 Pomodoros: <strong id="stat-pomos">0</strong></div>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <button class="danger-link" id="btn-reset"><i class="fas fa-trash"></i> Limpar meus dados</button>
+      <button class="btn btn-ghost" id="btn-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+    </div>
+  </aside>
+
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Som do pomodoro -->
+<audio id="audio-bell" preload="auto">
+  <source src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+</audio>
+
+<!-- Lógica do app (arquivo externo) -->
+<script src="app.js"></script>
+</body>
+</html>
